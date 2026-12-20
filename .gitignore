@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.npm-cache/
+.wrangler/
+.wrangler-check-*/
+.dev.vars*
+waystone.local.json
+progress.jsonl
+.env*
+!.dev.vars.example
+coverage/
+.scannerwork/
+test-results/
+*.log
+*.tsbuildinfo
+.DS_Store

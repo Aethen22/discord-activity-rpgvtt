@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" fill="none">
+<defs>
+ <clipPath id="arc"><path d="M75 132a105 105 0 0 1 210 0Z"/></clipPath>
+ <pattern id="ink" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(32)"><path d="M0 0v4" stroke="#528982" stroke-width="1.25"/></pattern>
+ <g id="tree"><path d="M0 0-5 12l3-1-6 10 4-1-7 12 9-2v6h4v-6l9 2-7-12 4 1-6-10 3 1Z" fill="#23594f"/></g>
+ <path id="star" d="M0-8Q1-1 6 0 1 1 0 8-1 1-6 0-1-1 0-8" fill="#c69344"/>
+</defs>
+<path d="M75 132a105 105 0 0 1 210 0" stroke="#a9c5bb" stroke-dasharray="2 4"/>
+<circle cx="180" cy="106" r="89" fill="#eff7f3" clip-path="url(#arc)"/>
+<circle cx="216" cy="68" r="28" fill="#f3cb83"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M43 136 109 74l18 11 20-10 61 66M164 131l66-50 13 5 18-14 56 65" fill="#b9d8cb"/>
+ <path d="M75 132 134 75l7 3 26-44 24 31 5-1 17 26 10-4 44 43" fill="#fcfdfb" stroke="#246054" stroke-width="2"/>
+ <path d="m167 36-4 31-11 20 10-8-30 47 35-27 21 24-9-24 23 14 26 20 35-4-40-43-10 4-17-26-5 1Z" fill="#568e80"/>
+ <path d="m167 36 3 19 14 31 3-10 28 39-12-25 21 15-2-16-9 4-20-26-2 2Z" fill="#e1eee8"/>
+ <path d="M96 128 144 81l-10 26 17-11-18 33m43-62-8 23 29 36 4-8-14-26Z" fill="url(#ink)"/>
+ <path d="m90 122 22-36-16 7m38 24 18-24-9 5 13-27m65 47-5-16 30 25" stroke="#478478" stroke-width="1.4"/>
+ <path d="M15 140q44-5 61-20 23 2 44 12 15 0 32-9 35-18 62 1 26 4 57-9 27-9 62 18 2 4 15 7" fill="#8eb8a9"/>
+ <path d="M32 146q42-1 66-12 30 0 56 9l-5 4m30-13 34-1q62-20 94-7l30 16" fill="#397366"/>
+ <path d="M167 121q-21 7 11 11 35 3 4 10-34 7-14 23l24-1q-34-12-6-18 39-9-6-16-26-3-7-9" fill="#fff"/>
+ <path d="M26 148h82m-38 6h62m86-5h94m-104 7h30m-83 8h43" stroke="#629288" stroke-width="1.6"/>
+ <path d="m113 51 9-2 6 3m107-23 7 2 5-4m-1 15 7 2 6-5" stroke="#426960" stroke-width="1.5"/>
+</g>
+<use href="#star" x="125" y="21"/><use href="#star" x="277" y="56"/><use href="#star" x="74" y="79"/>
+<use href="#tree" transform="translate(49 110) scale(.8)"/><use href="#tree" transform="translate(68 85) scale(1.55)"/><use href="#tree" transform="translate(87 102) scale(1.1)"/><use href="#tree" transform="translate(108 117) scale(.65)"/>
+<use href="#tree" transform="translate(255 104) scale(.9)"/><use href="#tree" transform="translate(275 85) scale(1.55)"/><use href="#tree" transform="translate(295 103) scale(1.1)"/><use href="#tree" transform="translate(314 118) scale(.7)"/>
+</svg>

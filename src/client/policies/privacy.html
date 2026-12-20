@@ -1,0 +1,69 @@
+<div class="intro">
+  <div class="meta">
+    <time datetime="2026-12-21">2026-12-21</time
+    ><a data-copy="terms" data-policy="terms" href="/terms.html?lang=en">Terms of Service</a>
+  </div>
+  <h1 data-copy="privacy">Privacy and support</h1>
+  <p data-copy="privacyIntro">
+    This notice describes how the operator of this Waystone deployment handles information to run your shared
+    tabletop. Other deployments use separate storage and may have different operators.
+  </p>
+</div>
+<section>
+  <h2 data-copy="identity">Discord identity and access</h2>
+  <p data-copy="auth">
+    Discord handles sign-in and its image picker. Waystone exchanges authorization codes and checks your
+    account, Activity instance, server, channel and membership with Discord. It uses your Discord account ID
+    and display name to show the roster, assign a color and track roles and piece ownership.
+  </p>
+  <p data-copy="session">
+    Your browser receives a signed session cookie valid for up to six hours. It lets the same gamemaster
+    continue editing the original table after leaving voice during that session. Waystone uses the device type
+    to enable the appropriate controls. The Activity selects its language on your device.
+  </p>
+  <p data-copy="launch">
+    The optional Discord launch command links account, server, channel and Activity IDs for five minutes.
+    Daily cleanup removes expired launch records. For owner recovery, Waystone checks Discord’s server list
+    for ownership of this server and discards unrelated details.
+  </p>
+</section>
+<section>
+  <h2 data-copy="storage">What is saved and shared</h2>
+  <p data-copy="data">
+    The operator uses Cloudflare to process requests and store your channel’s game. Saved data includes
+    participants, appointments, image names and files, scenes, pieces, drawings, settings and activity times.
+    The gamemaster’s device reads Universal VTT files and sends the prepared map and scene settings.
+  </p>
+  <p data-copy="players">
+    Participants see the roster, active board and live pointers. Cursor positions and pings are temporary. A
+    ping updates the last play time. Gamemasters can manage all scenes and uploads, including unplaced images,
+    and preview player views. Exploration history is saved for the party or separately for each player.
+  </p>
+  <p data-copy="fog">
+    Each player’s device receives the full active background, barrier geometry and light positions to
+    calculate sight locally. Anyone inspecting the app can see these details even in unexplored areas. A light
+    may reveal a hidden carrier’s position. The server withholds private scenes and unseen enemy tokens from
+    players. Hiding or removing content cannot recall copies already received.
+  </p>
+</section>
+<section>
+  <h2 data-copy="retention">Retention and removal</h2>
+  <p data-copy="deletion">
+    Removing a piece leaves its upload in the library. Deleting the upload removes all its placements. Uploads
+    expire after three calendar months without use as a piece or background in any saved scene, including
+    private scenes.
+  </p>
+  <p data-copy="inactive">
+    The entire table, including images and appointments, expires after three calendar months without a saved
+    game action or ping. Simply opening the table does not restart this timer. Cleanup retries can delay space
+    recovery. Cloudflare recovery history may remain for up to 30 additional days.
+  </p>
+</section>
+<section>
+  <h2 data-copy="requests">Your requests</h2>
+  <p data-copy="supportData">
+    Ask the operator to access, correct or delete your data. Include only the Discord account and channel IDs
+    needed to locate the table and describe your request. The operator may need to verify your identity.
+    Support messages and your reply address are used to handle the request.
+  </p>
+</section>

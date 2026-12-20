@@ -1,0 +1,69 @@
+.uvttForm .split > div {
+  min-width: 0;
+}
+.uvttForm .stack p {
+  margin: 0;
+}
+.uvttPreview canvas {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.uvttLegend {
+  display: flex;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.uvttLegend span:nth-child(2) {
+  color: #ffcb9c;
+}
+.uvttLegend span:nth-child(3) {
+  color: #ff967f;
+}
+.uvttLegend span:nth-child(4) {
+  color: #6ac3ff;
+}
+.uvttLegend span:nth-child(5),
+.uvttWarning {
+  color: var(--gold);
+}
+.uvttForm .uvttBaked,
+.uvttForm output {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.uvttBaked input[type='checkbox']:not([hidden]) {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.uvttPaste {
+  margin-top: 16px;
+}
+.uvttPaste textarea {
+  padding: 8px;
+  color: var(--text);
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 12px/1.5 monospace;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+@media (max-width: 400px) {
+  .uvttForm .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

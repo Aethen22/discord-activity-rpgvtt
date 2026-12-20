@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict'
+
+// The GM starts in a private preview with the Scenes sidebar open.
+export async function testSceneMenu(host, player) {
+  const trigger = host.locator('.sceneName')
+  const menu = host.getByRole('menu', { name: 'Scenes' })
+  const choice = (name) => menu.getByRole('menuitemradio', { name, exact: true })
+  const sidebar = host.locator('aside')
+  const rename = async (name) => {
+    await trigger.click()
+    await menu.getByRole('menuitem', { name: 'Rename scene' }).click()
+    const dialog = host.getByRole('dialog', { name: 'Rename scene' })
+    await dialog.getByLabel('Scene name').fill(name)
+    await dialog.getByRole('button', { name: 'Rename', exact: true }).click()
+    await dialog.waitFor({ state: 'detached' })
+    await trigger.getByText(name, { exact: true }).waitFor()
+  }
+
+  assert.equal(await player.locator('.sceneName').isDisabled(), true)
+  await host.getByRole('button', { name: 'Hide sidebar' }).click()
+  await sidebar.waitFor({ state: 'detached' })
+  await trigger.click()
+  await choice('Scene 1 Live').waitFor()
+  assert.equal(await choice('Hidden peak Private').getAttribute('aria-checked'), 'true')
+  assert.equal(await sidebar.count(), 0)
+  await host.keyboard.press('Escape')
+  await menu.waitFor({ state: 'detached' })
+  assert.equal(await trigger.evaluate((button) => document.activeElement === button), true)
+  await trigger.click()
+  await host.locator('.brand').click()
+  await menu.waitFor({ state: 'detached' })
+
+  await rename('Winter pass')
+  assert.equal(await player.getByText('Winter pass').count(), 0)
+  await trigger.press('ArrowDown')
+  await choice('Winter pass Private').waitFor()
+  await host.screenshot({ path: 'test-results/scene-menu.png' })
+  await host.keyboard.press('ArrowUp')
+  await host.keyboard.press('Enter')
+  await trigger.getByText('Scene 1', { exact: true }).waitFor()
+  await trigger.click()
+  await choice('Winter pass Private').click()
+  await trigger.getByText('Winter pass', { exact: true }).waitFor()
+  assert.equal(await sidebar.count(), 0)
+  await player.locator('.sceneName').getByText('Scene 1', { exact: true }).waitFor()
+  await rename('Hidden peak')
+  await host.getByRole('button', { name: 'Open sidebar' }).click()
+  await sidebar.getByRole('button', { name: 'New scene' }).waitFor()
+  console.log('Scene dropdown, keyboard selection, rename and private previews passed')
+}

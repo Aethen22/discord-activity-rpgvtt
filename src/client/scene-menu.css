@@ -1,0 +1,50 @@
+.sceneSwitch {
+  position: relative;
+  min-width: 0;
+}
+.sceneSwitch .sceneName {
+  max-width: 100%;
+}
+.sceneSwitch .sceneName[aria-expanded='true'] {
+  background: #ffffff0e;
+}
+.sceneSwitch .sceneName[aria-expanded='true'] .lucide:last-child {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+.sceneMenu {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(292px, 80vw);
+  max-height: min(440px, calc(100dvh - 82px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid #40575c;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px #0006;
+}
+.sceneMenu .scroll {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+}
+.sceneMenu button:focus-visible {
+  outline-offset: -2px;
+}
+.sceneMenu .entry > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sceneMenu .entry em {
+  margin-left: auto;
+}

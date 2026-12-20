@@ -1,0 +1,62 @@
+{
+  "name": "discord-activity-rpgvtt",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev --local --ip 127.0.0.1 --port 8787 --var LOCAL_DEV:true",
+    "build": "vite build && node scripts/release-assets.mjs",
+    "notices": "node scripts/notices.mjs --write",
+    "check:notices": "node scripts/notices.mjs --check",
+    "audit:dependencies": "npm audit --package-lock-only --include=dev --include=optional --include=peer --audit-level=low",
+    "coverage": "c8 node --import tsx --test tests/*.test.ts",
+    "coverage:browser": "npm run coverage && vite build --mode coverage --sourcemap --minify false && node scripts/release-assets.mjs && node tests/browser.mjs --coverage && c8 report --exclude-after-remap && node tests/coverage.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "check": "npm run typecheck && npm test && npm run build && wrangler deploy --dry-run",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:git": "node scripts/deploy.mjs --workers-builds",
+    "format": "prettier --write src tests scripts"
+  },
+  "c8": {
+    "all": true,
+    "include": ["src/**", "scripts/**", "vite.config.ts"],
+    "reporter": ["lcovonly", "text-summary"]
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "2.5.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "@discord/embedded-app-sdk": {
+      "zod": "4.6.7"
+    },
+    "test-exclude": {
+      "glob": "^15.0.9",
+      "minimatch": "^11.0.8"
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "c8": "12.0.0",
+    "playwright": "^1.58.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "wrangler": "^4.176.0"
+  }
+}

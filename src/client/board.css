@@ -1,0 +1,126 @@
+.tt-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #19292e;
+  background-image:
+    radial-gradient(circle, rgb(158 209 206 / 16%) 0.9px, transparent 1px),
+    radial-gradient(ellipse at 50% 40%, #243a40, #16262b);
+  background-position: center center;
+  background-size:
+    19px 19px,
+    100% 100%;
+}
+
+.tt-paper {
+  position: absolute;
+  background: white;
+  box-shadow:
+    0 1px 3px #03141780,
+    0 12px 32px #05141765,
+    0 25px 65px #05141733;
+  pointer-events: none;
+}
+
+.tt-board {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.tt-board:focus-visible {
+  outline: 2px solid #61e6d3;
+  outline-offset: -2px;
+}
+.tt-board[data-tool='pan'],
+.tt-board[data-tool='grab'] {
+  cursor: grab;
+}
+.tt-board[data-tool='drag'] {
+  cursor: grabbing;
+}
+.float.tt-selection output {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.float.tt-selection output + span {
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  text-wrap: balance;
+}
+.tt-handles [data-handle='rotate'] {
+  cursor: grab;
+}
+.tt-handles [data-handle='rotate']:active {
+  cursor: grabbing;
+}
+.tt-grip {
+  fill: #b6f9e5;
+  stroke: #14433d;
+  stroke-width: 1.6;
+}
+.tt-handles [data-handle]:hover .tt-grip {
+  fill: white;
+  stroke: #007a65;
+}
+.tt-handles .lucide {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.tt-board:is([data-tool='draw'], [data-tool='place'], [data-tool='ping']) {
+  cursor: crosshair;
+}
+.tt-board[data-tool='erase'] {
+  cursor: cell;
+}
+.tt-board[data-tool='erase'] [data-stroke]:hover {
+  stroke-opacity: 0.45;
+}
+.tt-badge {
+  font:
+    600 12px system-ui,
+    sans-serif;
+}
+.tt-arrow {
+  filter: drop-shadow(0 1px 2px rgb(3 23 25 / 58%));
+}
+
+.tt-ping {
+  animation: tt-fade 2s ease-out both;
+}
+.tt-wave {
+  animation: tt-ripple 950ms ease-out 2 both;
+}
+@keyframes tt-fade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tt-ripple {
+  from {
+    transform: scale(0.45);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-wave {
+    animation: none;
+  }
+}

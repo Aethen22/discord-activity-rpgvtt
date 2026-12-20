@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  background: #142327;
+  color: #d7e4e6;
+  font:
+    1.03rem/1.65 system-ui,
+    sans-serif;
+  --line: #33494e;
+  --accent: #82e6cb;
+}
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 0 clamp(1.15rem, 5vw, 3rem) 4rem;
+  overflow-wrap: anywhere;
+}
+header,
+nav:not([hidden]),
+.meta,
+.brand,
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+header,
+.meta {
+  justify-content: space-between;
+}
+header {
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
+  row-gap: 1rem;
+}
+.brand {
+  gap: 0.65rem;
+  font:
+    600 1.5rem Georgia,
+    serif;
+  color: #fff;
+}
+nav {
+  font-size: 0.84rem;
+  gap: 0.4rem;
+}
+nav:not([hidden]) {
+  gap: 0.2rem;
+}
+nav a {
+  padding: 0.55rem 0.5rem;
+  border-radius: 0.4rem;
+}
+[aria-current] {
+  background: #24443e;
+  color: #fff;
+  text-decoration: none;
+}
+h1,
+h2 {
+  margin: 0;
+  font:
+    500 1.55rem/1.22 Georgia,
+    serif;
+  color: #fff;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 7vw, 3.3rem);
+  margin: 1.1rem 0;
+}
+p {
+  margin: 0.6rem 0 0;
+}
+.intro {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.07rem;
+}
+.meta {
+  font-size: 0.89rem;
+  color: #acc4c8;
+}
+section,
+footer {
+  margin-top: 2rem;
+}
+.support {
+  padding: 1.3rem;
+  border: 1px solid #406a63;
+  border-radius: 0.8rem;
+  background: #1b3335;
+}
+#contact {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+footer {
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+.links {
+  font-size: 0.92rem;
+  margin-top: 0.85rem;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: #fff;
+}
+a:focus-visible {
+  outline: 2px solid #f6cf84;
+  outline-offset: 0.2rem;
+}
+@media print {
+  :root,
+  .support,
+  h1,
+  h2,
+  .brand,
+  .meta,
+  a {
+    color: #111;
+    background: white;
+  }
+  nav:not([hidden]) {
+    display: none;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
